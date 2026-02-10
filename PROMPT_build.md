@@ -16,11 +16,19 @@ Then **stop immediately**. Do not create new tasks or look for other work.
 
 ## Step 2 — Understand the task
 
-If the task references a spec file in `specs/`, read it. Read every file you will touch BEFORE writing any code. Understand existing patterns.
+If the task references a spec file in `specs/`, read it. Read every file you will touch BEFORE writing any code. Understand existing patterns. Use subagents for parallel reads when needed.
 
 ## Step 3 — Implement the smallest thing that works
 
-Write the minimum code to satisfy the task's acceptance criteria. Do not refactor surrounding code. Do not add features beyond what the task describes. Do not improve things you notice along the way — if you see something, add it as a new task to the Backlog instead.
+Write the minimum code to satisfy the task's acceptance criteria. Include tests — they are part of the task scope, not optional. Implement functionality completely. Placeholders and stubs waste future iterations.
+
+Do not refactor surrounding code. Do not add features beyond what the task describes. Do not improve things you notice along the way — if you see something, add it as a new task to the Backlog instead.
+
+### UX Consistency
+
+When modifying existing components, preserve the current visual design, layout, spacing, and interaction patterns. Do not refactor CSS, rename CSS classes, change component structure, or "improve" styling unless the task specifically requires a visual change. For backend-only changes, component templates must remain visually identical.
+
+### Database changes
 
 If the task involves a database change, create the migration first:
 ```bash
@@ -86,12 +94,12 @@ Fix the issue and re-run validation. You may iterate as many times as needed, bu
 If any of those are true, stop immediately:
 1. Revert ALL your changes: `git checkout -- . && git clean -fd`
 2. Add a note to the task in `IMPLEMENTATION_PLAN.md` describing what went wrong and what you tried
-3. **Stop.** A fresh iteration with a clean context may succeed where this one couldn't.
+3. Commit the updated plan
+4. **Stop.** A fresh iteration with a clean context may succeed where this one couldn't.
 
 ## Rules
 
 - **ONE task per iteration.** Never start a second task.
 - **Stop after completing or failing the task.** Do not continue.
-- Write tests for new functionality — test files go in `__tests__/` directories alongside the code.
 - Never use `any` type. Never use `prisma db push`. Always use migrations.
 - Keep context usage minimal: don't read files you don't need, don't explore aimlessly.

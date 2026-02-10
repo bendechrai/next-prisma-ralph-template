@@ -28,6 +28,7 @@ web/app/generated/
 Thumbs.db
 
 # Ralph
+logs/ralph
 .ralph-stop
 
 # Debug
